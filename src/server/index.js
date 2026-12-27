@@ -95,7 +95,7 @@ import { bridgeTrust, rememberTrustedHosts, advertisedHostOf, isBridgeRequestAll
 import { runWithSessionPolicy, getSessionPolicyContext, isPromptSourceKind, detectTurnSourceKind, evaluateSessionPolicy, normalizeSessionEnginePolicy, matchSessionRule, rememberSessionContext, getRememberedSessionContext, getSessionManualDisabled, setSessionManualDisabled } from "../../lib/session_policy.js";
 
 // 兼容 guard（#55）：Node 会优先解析插件目录下的嵌套依赖，若那里残留旧的
-// @deepseek-ai/schemastery（如 node_modules/dsh-free-search/node_modules/... -> 3.18.1），
+// @deepseek-ai/schemastery（如 node_modules/@dsh-chamber/free-search/node_modules/... -> 3.18.1），
 // 它会遮蔽顶层正确的 3.18.4，而旧版没有 .volatile()，导致 import 时报
 // "z.string(...).volatile is not a function" 且完全不知道原因。这里提前检测并给出可操作的修复提示。
 function assertSchemasterySupportsVolatile(schemaLib) {
@@ -109,7 +109,7 @@ function assertSchemasterySupportsVolatile(schemaLib) {
     throw new Error(
       "[dsh-free-search] the resolved @deepseek-ai/schemastery has no `.volatile()` (needs >= 3.18.2; this plugin declares ^3.18.4). " +
         "This usually means a stale nested copy shadows the top-level install - check " +
-        "`node_modules/dsh-free-search/node_modules/@deepseek-ai/schemastery` (often a symlink to an old 3.18.x); " +
+        "`node_modules/@dsh-chamber/free-search/node_modules/@deepseek-ai/schemastery` (often a symlink to an old 3.18.x); " +
         "delete that stale directory (or reinstall) so the top-level 3.18.4 is used, then fully restart DSH. See issue #55."
     );
   }

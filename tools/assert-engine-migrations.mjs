@@ -282,7 +282,7 @@ await check("updatePlugin reads the new package manifest and installs in the sam
   const at = index.indexOf("async updatePlugin()");
   const end = index.indexOf("async rawSearch(request)", at);
   const block = index.slice(at, end);
-  assert.match(block, /readMigrationManifest\(path\.join\(mode\.profileDir, "node_modules", "dsh-free-search"\)\)/);
+  assert.match(block, /readMigrationManifest\(path\.join\(mode\.profileDir, "node_modules", "@dsh-chamber\/free-search"\)\)/);
   assert.match(block, /autoInstallMigrations\(\{/);
   assert.match(block, /previousVersion: before/);
   assert.match(block, /installedVersion: after/);

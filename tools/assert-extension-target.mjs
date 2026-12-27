@@ -153,8 +153,8 @@ check("a profile passed on the command line wins over the scan", () => {
   const profiles = path.join(base, "profiles");
   // desktop 排在前面，按扫描顺序会选中它
   for (const name of ["desktop", "web"]) {
-    fs.mkdirSync(path.join(profiles, name, "node_modules"), { recursive: true });
-    fs.symlinkSync(plugin, path.join(profiles, name, "node_modules", "dsh-free-search"), "junction");
+    fs.mkdirSync(path.join(profiles, name, "node_modules", "@dsh-chamber"), { recursive: true });
+    fs.symlinkSync(plugin, path.join(profiles, name, "node_modules", "@dsh-chamber/free-search"), "junction");
   }
 
   // new Function 的返回体是 `(function activeProfileDir(){...})`，所以调用一次

@@ -118,7 +118,7 @@ function apply(ctx) {
     ctx.slots.register(
       {
         name: "plugins.row.config",
-        key: "dsh-free-search#web-search-free",
+        key: "@dsh-chamber/free-search#web-search-free",
       },
       (slotProps) =>
         slotProps && slotProps.view === "summary"
@@ -138,7 +138,7 @@ function apply(ctx) {
     ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: "dsh-free-search",
+        key: "@dsh-chamber/free-search",
       },
       (slotProps) =>
         slotProps && slotProps.view === "summary"

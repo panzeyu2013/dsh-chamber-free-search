@@ -255,7 +255,7 @@ function makeBridgeRoutes(settings, search, testEngine, getCredentials, getConfi
     async updatePlugin() {
       const mode = detectInstallMode();
       if (mode === null) {
-        return { ok: false, code: "install-not-found", message: "could not locate dsh-free-search in any profile" };
+        return { ok: false, code: "install-not-found", message: "could not locate @dsh-chamber/free-search in any profile" };
       }
       if (mode.isLink) {
         return {
@@ -342,7 +342,7 @@ function makeBridgeRoutes(settings, search, testEngine, getCredentials, getConfi
       // 核心装好后读取「新包」里的迁移清单：旧进程不知道未来版本会搬走哪些引擎，
       // 但新包自带清单；对升级跨越版本边界且用户已配 key 的引擎自动装扩展。
       // 扩展安装失败不影响核心升级成功；旧进程不 rescan（新引擎要重启后才生效）。
-      const manifest = readMigrationManifest(path.join(mode.profileDir, "node_modules", "dsh-free-search"));
+      const manifest = readMigrationManifest(path.join(mode.profileDir, "node_modules", "@dsh-chamber/free-search"));
       const migratedExtensions = await autoInstallMigrations({
         entries: manifest.entries,
         previousVersion: before,

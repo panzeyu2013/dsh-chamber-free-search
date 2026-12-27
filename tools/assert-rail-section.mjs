@@ -44,7 +44,7 @@ check("rail entries have independent links that do not open the plugin row page"
   assert.equal(client.includes("PAGE_HASH"), false);
   assert.match(client, /"data-dsh-section": item\.id,/);
   assert.equal((client.match(/react_jsx_runtime\.jsx\("a", \{\r?\n\s+className: "dshfs-railItem"/g) || []).length, 1);
-  assert.equal(pkg.name, "dsh-free-search");
+  assert.equal(pkg.name, "@dsh-chamber/free-search");
 });
 
 check("a pasted section URL scrolls there, and the page never writes the URL", () => {

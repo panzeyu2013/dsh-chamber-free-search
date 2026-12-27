@@ -62,7 +62,7 @@ function indent(text, spaces) {
 function wrapClientBundle(body) {
   return [
     "window.__ModuleLoader__.load({",
-    '  id: "dsh-free-search",',
+    `  id: ${JSON.stringify(readPackage().name)},`,
     "  factory: (require) => {",
     "    var module = { exports: {} };",
     "    var exports = module.exports;",

@@ -1,4 +1,10 @@
-# dsh-free-search
+# @dsh-chamber/free-search
+
+Chamber 分叉的安装包名为 `@dsh-chamber/free-search`。[下载 1.5.6-chamber.2](https://github.com/panzeyu2013/dsh-chamber-free-search/releases/download/v1.5.6-chamber.2/dsh-chamber-free-search-1.5.6-chamber.2.tgz)。从旧包迁移时，在同一 profile 移除 `dsh-free-search`，安装上述 tgz。若 `cordis.patch.yml` 的 `web-search-free` 条目指定了旧包名，改为 `name: '@dsh-chamber/free-search'`，保留 id 和 config，然后重启实例。扩展包名与面板地址不变。
+
+The Chamber fork ships as `@dsh-chamber/free-search`. Remove the old `dsh-free-search` package before installing the linked archive in the same profile. In the `web-search-free` entry of `cordis.patch.yml`, replace any old package name with `name: '@dsh-chamber/free-search'`, preserve the id and config, then restart the instance. The instructions below refer to the upstream distribution.
+
+## Upstream dsh-free-search
 
 [![ci](https://github.com/DDDMUC/dsh-free-search/actions/workflows/ci.yml/badge.svg)](https://github.com/DDDMUC/dsh-free-search/actions/workflows/ci.yml)
 [![stars](https://img.shields.io/github/stars/DDDMUC/dsh-free-search?style=flat&label=Stars&color=f59e0b)](https://github.com/DDDMUC/dsh-free-search/stargazers)

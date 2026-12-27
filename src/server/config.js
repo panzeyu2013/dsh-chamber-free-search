@@ -498,7 +498,7 @@ async function fetchLatestVersion(signal) {
 // 而不是 pnpm 的退出码——冷却期会让 pnpm 静默装回旧版本却仍然 exit 0。
 function installedVersion(profileDir) {
   try {
-    const file = path.join(profileDir, "node_modules", "dsh-free-search", "package.json");
+    const file = path.join(profileDir, "node_modules", "@dsh-chamber/free-search", "package.json");
     const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
     return typeof parsed?.version === "string" ? parsed.version : null;
   } catch {
@@ -518,7 +518,7 @@ function compareVersions(a, b) {
   return Math.sign(revision(a) - revision(b));
 }
 
-// 安装模式：profiles/*/node_modules/dsh-free-search 是符号链接（link: 本地开发）还是真实安装。
+// 安装模式：profiles/*/node_modules/@dsh-chamber/free-search 是符号链接（link: 本地开发）还是真实安装。
 // 真实安装优先：有一个 profile 是 npm 安装的，就升级那一份；全是 link 才按本地开发处理。
 /**
  * 这个插件此刻是从哪个 profile 加载的。
@@ -549,7 +549,7 @@ function activeProfileDir(root = path.join(dshHomeDir(), "profiles"), selfDir = 
     try {
       // 还要确认这个目录里真的装着插件，避免误命中别的同名目录
       if (!fs.statSync(resolved).isDirectory()) continue;
-      if (!fs.existsSync(path.join(resolved, "node_modules", "dsh-free-search"))) continue;
+      if (!fs.existsSync(path.join(resolved, "node_modules", "@dsh-chamber/free-search"))) continue;
       // 用磁盘上的真实大小写，别把 argv 里的 DESKTOP 当成名字显示出去
       const actual = fs.readdirSync(profilesRoot).find((name) => samePath(path.join(profilesRoot, name), resolved));
       return actual === undefined ? resolved : path.join(profilesRoot, actual);
@@ -567,7 +567,7 @@ function activeProfileDir(root = path.join(dshHomeDir(), "profiles"), selfDir = 
   }
   try {
     for (const name of fs.readdirSync(root)) {
-      const pkgPath = path.join(root, name, "node_modules", "dsh-free-search");
+      const pkgPath = path.join(root, name, "node_modules", "@dsh-chamber/free-search");
       if (!fs.existsSync(pkgPath)) continue;
       let real = null;
       try {
@@ -585,7 +585,7 @@ function detectInstallMode(root = path.join(dshHomeDir(), "profiles")) {
   let linked = null;
   try {
     for (const name of fs.readdirSync(root)) {
-      const pkgPath = path.join(root, name, "node_modules", "dsh-free-search");
+      const pkgPath = path.join(root, name, "node_modules", "@dsh-chamber/free-search");
       if (!fs.existsSync(pkgPath)) continue;
       let isLink = false;
       try {

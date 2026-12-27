@@ -130,10 +130,10 @@ const waitFor = async (fn, timeoutMs = 10000, stepMs = 50) => {
 try {
   globalThis.__attemptCalls = {};
   const profile = path.join(tmp, "profiles", "attempts");
-  fs.mkdirSync(path.join(profile, "node_modules", "dsh-free-search"), { recursive: true });
+  fs.mkdirSync(path.join(profile, "node_modules", "@dsh-chamber/free-search"), { recursive: true });
   fs.writeFileSync(
-    path.join(profile, "node_modules", "dsh-free-search", "package.json"),
-    JSON.stringify({ name: "dsh-free-search", version: "1.5.1" }),
+    path.join(profile, "node_modules", "@dsh-chamber/free-search", "package.json"),
+    JSON.stringify({ name: "@dsh-chamber/free-search", version: "1.5.1" }),
   );
 
   // Ignores ctx.signal entirely and never resolves: proves outer runWithSignalAbort cuts it off.

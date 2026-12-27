@@ -750,7 +750,7 @@ if (typeof document !== "undefined") {
   let tag = document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]");
   if (tag === null) {
     tag = document.createElement("style");
-    tag.dataset.plugin = "dsh-free-search";
+    tag.dataset.plugin = "@dsh-chamber/free-search";
     tag.dataset.pluginCss = tagId;
     document.head.appendChild(tag);
   }

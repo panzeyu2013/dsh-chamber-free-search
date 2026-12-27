@@ -22,7 +22,7 @@ const check = (name, fn) => {
 
 check("the installed version is read back from the profile", () => {
   assert.match(index, /function installedVersion\(profileDir\) \{/);
-  assert.match(index, /node_modules", "dsh-free-search", "package\.json"/);
+  assert.match(index, /node_modules", "@dsh-chamber\/free-search", "package\.json"/);
 });
 
 check("an upgrade compares the installed version with the registry", () => {

@@ -27,7 +27,7 @@
 # instead of breaking search outright.
 - insert:
     - id: web-search-free
-      name: dsh-free-search
+      name: '@dsh-chamber/free-search'
       config:
         disabledEngines: []
         bingMarket: zh-CN

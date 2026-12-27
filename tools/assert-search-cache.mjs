@@ -32,8 +32,8 @@ try {
 
   const profile = path.join(tmp, "profiles", "cache");
   const nm = path.join(profile, "node_modules");
-  fs.mkdirSync(path.join(nm, "dsh-free-search"), { recursive: true });
-  fs.writeFileSync(path.join(nm, "dsh-free-search", "package.json"), JSON.stringify({ name: "dsh-free-search", version: "1.0.2" }));
+  fs.mkdirSync(path.join(nm, "@dsh-chamber/free-search"), { recursive: true });
+  fs.writeFileSync(path.join(nm, "@dsh-chamber/free-search", "package.json"), JSON.stringify({ name: "@dsh-chamber/free-search", version: "1.0.2" }));
 
   const pkgDir = path.join(nm, "dsh-free-search-engine-cache-probe");
   fs.mkdirSync(path.join(pkgDir, "lib"), { recursive: true });

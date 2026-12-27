@@ -66,7 +66,7 @@ await check("a registry error or a bad body yields null instead of throwing", as
 await check("a profile with an installed copy is detected", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dshfs-profiles-"));
   try {
-    fs.mkdirSync(path.join(dir, "web", "node_modules", "dsh-free-search"), { recursive: true });
+    fs.mkdirSync(path.join(dir, "web", "node_modules", "@dsh-chamber/free-search"), { recursive: true });
     const mode = detectInstallMode(dir);
     assert.equal(mode.isLink, false);
     assert.equal(mode.profileDir, path.join(dir, "web"));
@@ -80,9 +80,9 @@ await check("a real install wins over a linked development profile", () => {
   try {
     const source = path.join(dir, "source");
     fs.mkdirSync(source, { recursive: true });
-    fs.mkdirSync(path.join(dir, "desktop", "node_modules"), { recursive: true });
-    fs.symlinkSync(source, path.join(dir, "desktop", "node_modules", "dsh-free-search"), "junction");
-    fs.mkdirSync(path.join(dir, "web", "node_modules", "dsh-free-search"), { recursive: true });
+    fs.mkdirSync(path.join(dir, "desktop", "node_modules", "@dsh-chamber"), { recursive: true });
+    fs.symlinkSync(source, path.join(dir, "desktop", "node_modules", "@dsh-chamber/free-search"), "junction");
+    fs.mkdirSync(path.join(dir, "web", "node_modules", "@dsh-chamber/free-search"), { recursive: true });
     const mode = detectInstallMode(dir);
     assert.equal(mode.isLink, false);
     assert.equal(mode.profileDir, path.join(dir, "web"));
