@@ -1,6 +1,6 @@
 // Client entry: host wiring (inject/apply). The DSH wrapper is added by tools/build.mjs.
 import "./styles.js";
-import { NS, readSettingsOnce, bridgeDescribe, bridgeMutate } from "./bridge.js";
+import { bindChamberBase, NS, readSettingsOnce, bridgeDescribe, bridgeMutate } from "./bridge.js";
 import { tt, activityText, uiLangRevision, getLocaleFace, setLocaleFace, setSidebarEntryController, setSlashCommandsController, setActivityPanelController, subscribeUiLocale, notifyUiLocale, resolveUiLocale, getUiLocale, adoptUiLang, panelLabel } from "./i18n.js";
 import { ENGINES, engineLabel } from "./catalog.js";
 import { setOpenInSidebarBrowser } from "./state.js";
@@ -12,6 +12,7 @@ import { FreeSearchPage, FreeSearchSummary, FreeSearchCard } from "./settings.js
 const inject = ["slots", "commandUi"];
 
 function apply(ctx) {
+  bindChamberBase(ctx);
   ctx.inject(["locale"], (sctx) => {
     sctx.effect(() => {
       const face = sctx.get("locale");

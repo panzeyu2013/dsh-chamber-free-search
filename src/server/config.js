@@ -461,30 +461,37 @@ function routeEngines(query, { timeRange, disabledEngines = [], fallbackOrder = 
 
 
 
-const NPM_REGISTRY_URL = "https://registry.npmjs.org/dsh-free-search/latest";
-const PLUGIN_NPM_URL = "https://www.npmjs.com/package/dsh-free-search";
-const PLUGIN_REPO_URL = "https://github.com/DDDMUC/dsh-free-search";
+// Personal fork: update checks point to the fork repo (GitHub API, jsDelivr fallback).
+const UPDATE_METADATA_URLS = [
+  { url: "https://api.github.com/repos/panzeyu2013/dsh-chamber-free-search/contents/package.json", accept: "application/vnd.github.raw+json" },
+  { url: "https://cdn.jsdelivr.net/gh/panzeyu2013/dsh-chamber-free-search@master/package.json", accept: "application/json" },
+];
+const PLUGIN_NPM_URL = "https://github.com/panzeyu2013/dsh-chamber-free-search";
+const PLUGIN_REPO_URL = "https://github.com/panzeyu2013/dsh-chamber-free-search";
 
-// 查询 npm registry 的最新版本；失败返回 null（网络/代理问题不阻塞设置页）
+// 查询个人 fork 的最新版本；失败返回 null（网络/代理问题不阻塞设置页）
 async function fetchLatestVersion(signal) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-  const onAbort = () => controller.abort();
-  signal?.addEventListener("abort", onAbort);
-  try {
-    const response = await fetch(NPM_REGISTRY_URL, {
-      headers: { accept: "application/json", "user-agent": "deepseek-harness/free-search" },
-      signal: controller.signal,
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return typeof data.version === "string" ? data.version : null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener("abort", onAbort);
+  for (const source of UPDATE_METADATA_URLS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    const onAbort = () => controller.abort();
+    signal?.addEventListener("abort", onAbort);
+    try {
+      const response = await fetch(source.url, {
+        headers: { accept: source.accept, "user-agent": "deepseek-harness/free-search" },
+        signal: controller.signal,
+      });
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (typeof data.version === "string") return data.version;
+    } catch {
+      // try the next metadata source
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    }
   }
+  return null;
 }
 
 // 读某个 profile 里实际装着的版本（读不到返回 null）。#163：升级要以它为准，
@@ -499,15 +506,16 @@ function installedVersion(profileDir) {
   }
 }
 
-// 简单 semver 比较（只处理 x.y.z，忽略预发布标签）：a>b 返回 1，a<b 返回 -1，相等 0
+// 简单 semver 比较（按 x.y.z 比较，同版本再比较 chamber 修订号）：a>b 返回 1，a<b 返回 -1，相等 0
 function compareVersions(a, b) {
-  const na = String(a).split(".").map((n) => parseInt(n, 10) || 0);
-  const nb = String(b).split(".").map((n) => parseInt(n, 10) || 0);
+  const na = String(a).replace(/^v/, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const nb = String(b).replace(/^v/, "").split(".").map((n) => parseInt(n, 10) || 0);
   for (let i = 0; i < 3; i++) {
     if ((na[i] ?? 0) > (nb[i] ?? 0)) return 1;
     if ((na[i] ?? 0) < (nb[i] ?? 0)) return -1;
   }
-  return 0;
+  const revision = (v) => Number(/-chamber\.(\d+)$/.exec(String(v))?.[1] ?? 0);
+  return Math.sign(revision(a) - revision(b));
 }
 
 // 安装模式：profiles/*/node_modules/dsh-free-search 是符号链接（link: 本地开发）还是真实安装。
@@ -709,4 +717,4 @@ function dshHomeDir() {
   return process.env.DSH_HOME ?? path.join(os.homedir(), ".dsh");
 }
 
-export { FREE_SEARCH_NS, BRIDGE_PREFIX, appliedContexts, loggedOnce, logOnce, PACKAGE_VERSION, engineIdsPrompt, COOLDOWN_SESSION_MS, BOT_WALL_COOLDOWN_MS, cooldowns, engineCooldowns, FAILURE_CLASSES, DEFAULT_FALLBACK_ON, normalizeFallbackOn, isCoolingDown, clearCooldown, setCooldown, applyFailureCooldown, isKeyRotationCandidate, normalizeDisabledTools, pickKeyFromRing, classifyFailure, FAILURE_CLASS_LABELS, SEARCH_MODES, externalEngineIds, externalTimeIds, externalExplicitOnlyIds, externalMeta, externalFailures, setPruneExternalRunners, isKnownEngine, isTimeEngine, isExplicitOnlyEngine, setExternalEngines, externalEngineStatus, externalDiscoveryFailures, externalEngineIdsForTest, normalizeDisabledEngines, normalizeAllowedEngines, DEFAULT_ALLOWED_ENGINES, effectiveAllowedEngines, effectiveDisabledEngines, effectiveActivityPersist, effectiveFetchProxy, normalizeFallbackOrder, normalizeChainEnabled, hasCustomFallbackOrder, enabledEngines, DEFAULT_ZH_POOL, DEFAULT_EN_POOL, isCjkQuery, POOL_POLICIES, normalizePoolPolicy, normalizeLanguagePool, languagePool, routeEngines, NPM_REGISTRY_URL, PLUGIN_NPM_URL, PLUGIN_REPO_URL, fetchLatestVersion, installedVersion, compareVersions, activeProfileDir, detectInstallMode, CACHE_MAX_ENTRIES, SEARCH_BUDGET_MS, buildCacheKey, MULTI_RESULTS_MAX, MULTI_RESULTS_DEFAULT, normalizeMultiMaxResults, multiResultLimit, UNTRUSTED_BOUNDARY_OPEN, UNTRUSTED_BOUNDARY_CLOSE, UNTRUSTED_BOUNDARY_TAG, stripBoundaryTags, wrapUntrustedBlock, qualitySuffix, KEY_REF_MAP, dshHomeDir };
+export { FREE_SEARCH_NS, BRIDGE_PREFIX, appliedContexts, loggedOnce, logOnce, PACKAGE_VERSION, engineIdsPrompt, COOLDOWN_SESSION_MS, BOT_WALL_COOLDOWN_MS, cooldowns, engineCooldowns, FAILURE_CLASSES, DEFAULT_FALLBACK_ON, normalizeFallbackOn, isCoolingDown, clearCooldown, setCooldown, applyFailureCooldown, isKeyRotationCandidate, normalizeDisabledTools, pickKeyFromRing, classifyFailure, FAILURE_CLASS_LABELS, SEARCH_MODES, externalEngineIds, externalTimeIds, externalExplicitOnlyIds, externalMeta, externalFailures, setPruneExternalRunners, isKnownEngine, isTimeEngine, isExplicitOnlyEngine, setExternalEngines, externalEngineStatus, externalDiscoveryFailures, externalEngineIdsForTest, normalizeDisabledEngines, normalizeAllowedEngines, DEFAULT_ALLOWED_ENGINES, effectiveAllowedEngines, effectiveDisabledEngines, effectiveActivityPersist, effectiveFetchProxy, normalizeFallbackOrder, normalizeChainEnabled, hasCustomFallbackOrder, enabledEngines, DEFAULT_ZH_POOL, DEFAULT_EN_POOL, isCjkQuery, POOL_POLICIES, normalizePoolPolicy, normalizeLanguagePool, languagePool, routeEngines, UPDATE_METADATA_URLS, PLUGIN_NPM_URL, PLUGIN_REPO_URL, fetchLatestVersion, installedVersion, compareVersions, activeProfileDir, detectInstallMode, CACHE_MAX_ENTRIES, SEARCH_BUDGET_MS, buildCacheKey, MULTI_RESULTS_MAX, MULTI_RESULTS_DEFAULT, normalizeMultiMaxResults, multiResultLimit, UNTRUSTED_BOUNDARY_OPEN, UNTRUSTED_BOUNDARY_CLOSE, UNTRUSTED_BOUNDARY_TAG, stripBoundaryTags, wrapUntrustedBlock, qualitySuffix, KEY_REF_MAP, dshHomeDir };

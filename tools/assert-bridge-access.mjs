@@ -143,7 +143,12 @@ check("every bridge handler runs the host-auth guard first", () => {
 
 check("the settings client resolves bridge URLs against document.baseURI", () => {
   const client = fs.readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
-  assert.match(client, /new URL\(`\$\{BRIDGE_PATH\}\/\$\{endpoint\}`, document\.baseURI\)/);
+  const source = client.slice(client.indexOf("const BRIDGE_PATH ="), client.indexOf("};", client.indexOf("const bridgeUrl =")) + 2);
+  const resolve = new Function("DSH_CHAMBER_BASE_PATH", "location", "document", source + 'return bridgeUrl("read")');
+  const location = { origin: "https://host.test" };
+  const doc = { baseURI: "https://host.test/web/" };
+  assert.equal(resolve(null, location, doc), "https://host.test/web/api/dsh-free-search-settings/read");
+  assert.equal(resolve("/api/i/local", location, doc), "https://host.test/api/i/local/api/dsh-free-search-settings/read");
   assert.doesNotMatch(client, /fetch\(`\/api\/dsh-free-search-settings/);
   assert.doesNotMatch(client, /BRIDGE_PREFIX/);
   assert.equal((client.match(/fetch\(bridgeUrl\(/g) ?? []).length >= 8, true);

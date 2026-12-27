@@ -1,10 +1,24 @@
 // Client module (bridge); edit here and run `npm run build`.
+// Chamber serves the settings bridge under the selected instance proxy.
+let DSH_CHAMBER_BASE_PATH = null;
+export function bindChamberBase(ctx) {
+  DSH_CHAMBER_BASE_PATH = null;
+  try {
+    const base = ctx?.get?.("chamberBasePath", false);
+    if (typeof base === "string" && base.startsWith("/api/i/")) {
+      DSH_CHAMBER_BASE_PATH = base.replace(/\/$/, "");
+    }
+  } catch {}
+}
 const BRIDGE_PATH = "api/dsh-free-search-settings";
 const bridgeUrl = (endpoint) => {
   try {
-    return new URL(`${BRIDGE_PATH}/${endpoint}`, document.baseURI).toString();
+    const base = DSH_CHAMBER_BASE_PATH && typeof location !== "undefined"
+      ? location.origin + DSH_CHAMBER_BASE_PATH + "/"
+      : document.baseURI;
+    return new URL(`${BRIDGE_PATH}/${endpoint}`, base).toString();
   } catch {
-    return `/${BRIDGE_PATH}/${endpoint}`;
+    return (DSH_CHAMBER_BASE_PATH ?? "") + `/${BRIDGE_PATH}/${endpoint}`;
   }
 };
 // rc.1: the settings namespace is the profile composition entry id (the

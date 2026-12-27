@@ -273,7 +273,7 @@ function makeBridgeRoutes(settings, search, testEngine, getCredentials, getConfi
         // （扩展安装路径已经为此改用 resolvePnpm）。这里同样先解析，找不到受管副本
         // 时 pnpmInvocation 会回落到 PATH 上的 pnpm，行为与改动前一致。
         const call = pnpmInvocation(
-          ["add", "dsh-free-search@latest"],
+          ["add", "github:panzeyu2013/dsh-chamber-free-search#master"],
           process.platform,
           resolvePnpm({ dshHome: dshHomeDir() }),
         );

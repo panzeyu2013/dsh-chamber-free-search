@@ -148,7 +148,7 @@ check("a profile passed on the command line wins over the scan", () => {
   const fnSrc = index.slice(at, end).replace(/fs\.realpathSync\(new URL\("\.\.", import\.meta\.url\)\)/, "selfDir");
 
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "apd-argv-"));
-  const plugin = path.join(base, "plugin");
+  const plugin = fs.realpathSync(base) + path.sep + "plugin";
   fs.mkdirSync(plugin, { recursive: true });
   const profiles = path.join(base, "profiles");
   // desktop 排在前面，按扫描顺序会选中它

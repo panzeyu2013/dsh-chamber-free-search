@@ -165,7 +165,7 @@ check("[15] an empty platform list is kept as an empty list", () => {
 // [16] 升级路径的 pnpm
 check("[16] the upgrade resolves pnpm instead of relying on PATH", () => {
   assert.match(index, /resolvePnpm\(\{ dshHome: dshHomeDir\(\) \}\)/, "it resolves like the installer");
-  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "dsh-free-search@latest"\]/, "and runs through pnpmInvocation");
+  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "github:panzeyu2013\/dsh-chamber-free-search#master"\]/, "and runs through pnpmInvocation");
   assert.equal(/exec\("pnpm add dsh-free-search@latest"/.test(index), false, "no bare exec(\"pnpm ...\")");
 });
 

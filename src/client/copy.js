@@ -8,7 +8,7 @@ import { DOMAIN_ENGINE_IDS } from "../../lib/domain_meta.js";
 import { MULTI_RESULTS_DEFAULT } from "../../lib/search_tiers.js";
 
 const PLUGIN_VERSION = __PLUGIN_VERSION__;
-const PLUGIN_REPO_URL = "https://github.com/DDDMUC/dsh-free-search";
+const PLUGIN_REPO_URL = "https://github.com/panzeyu2013/dsh-chamber-free-search";
 // 右侧浮动目录（#85）：条目顺序即页面顺序，anchor 是页面里对应 field 的 id。
 const NAV_ITEMS = [
   { id: "engines", anchor: "dshfs-anchor-engines" },
