@@ -23,6 +23,8 @@ await check("versions compare by major, minor then patch", () => {
   assert.equal(compareVersions("0.9.31", "0.9.30"), 1);
   assert.equal(compareVersions("0.9.30", "0.9.31"), -1);
   assert.equal(compareVersions("0.9.31", "0.9.31"), 0);
+  assert.equal(compareVersions("1.0.9-chamber.3", "1.0.9-chamber.2"), 1);
+  assert.equal(compareVersions("1.0.9-chamber.3", "1.0.9-chamber.10"), -1);
   assert.equal(compareVersions("0.10.0", "0.9.9"), 1);
   assert.equal(compareVersions("1.0.0", "0.99.99"), 1);
   assert.equal(compareVersions("v0.9.31", "0.9.31"), 0);
@@ -38,7 +40,7 @@ await check("the registry probe reads the version and identifies itself", async 
   };
   try {
     assert.equal(await fetchLatestVersion(), "9.9.9");
-    assert.equal(seen.url, "https://registry.npmjs.org/dsh-free-search/latest");
+    assert.equal(seen.url, "https://api.github.com/repos/panzeyu2013/dsh-chamber-free-search/contents/package.json");
     assert.equal(seen.headers["user-agent"], "deepseek-harness/free-search");
   } finally {
     globalThis.fetch = realFetch;
@@ -122,7 +124,7 @@ await check("the server wires both bridge routes and the upgrade command", () =>
   // 升级不再直接 exec("pnpm …")：桌面版的 pnpm 在 dsh-runtimes 下，不在 PATH 上。
   // 断言钉住「先解析再启动」这个结构，而不是具体命令字符串。
   assert.match(index, /resolvePnpm\(\{ dshHome: dshHomeDir\(\) \}\)/, "the upgrade resolves pnpm like the installer does");
-  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "dsh-free-search@latest"\]/, "and runs it through pnpmInvocation");
+  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "github:panzeyu2013\/dsh-chamber-free-search#master"\]/, "and runs it through pnpmInvocation");
   assert.equal(
     /exec\("pnpm add dsh-free-search@latest"/.test(index),
     false,
@@ -131,7 +133,7 @@ await check("the server wires both bridge routes and the upgrade command", () =>
 });
 
 await check("the card version tracks package.json", () => {
-  const version = client.match(/const PLUGIN_VERSION = "(\d+\.\d+\.\d+)";/);
+  const version = client.match(/const PLUGIN_VERSION = "(\d+\.\d+\.\d+(?:-chamber\.\d+)?)";/);
   assert.ok(version, "PLUGIN_VERSION is missing");
   assert.equal(version[1], pkg.version);
 });

@@ -71,9 +71,9 @@ check("a blocked upgrade is shown as a warning with its own text", () => {
 });
 
 check("the whole flow is copy-pasteable from the report", () => {
-  // 升级仍然装 dsh-free-search@latest，只是先解析出 pnpm 再启动
+  // 升级使用 Chamber 分支，只是先解析出 pnpm 再启动
   // （桌面版没有全局 pnpm，见 resolvePnpm）。
-  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "dsh-free-search@latest"\]/);
+  assert.match(index, /pnpmInvocation\(\s*\n?\s*\["add", "github:panzeyu2013\/dsh-chamber-free-search#master"\]/);
   assert.match(index, /resolvePnpm\(/);
 });
 
